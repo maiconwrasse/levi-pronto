@@ -3,422 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lévi – Comida Saudável</title>
-
-  <!-- Google Fonts: Nunito (arredondado como a logo) + Lato (corpo) -->
+  <title>Lévi – Marmitas Fit · Complexo 34</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap"
-    rel="stylesheet"
-  />
-
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- =============================================
-       HEADER FIXO
-  ============================================== -->
+  <!-- ==============================
+       HEADER
+  ============================== -->
   <header id="header">
     <div class="container header-inner">
 
-      <!-- Logo tipográfico fiel à marca Lévi -->
-      <a href="#inicio" class="logo-link" aria-label="Lévi Home">
-        <div class="logo-mark">
-          <span class="lm-top">Lé</span>
-          <span class="lm-bot">vi</span>
-        </div>
+      <!-- Logo Lévi + Complexo 34 -->
+      <a href="#inicio" class="logo-link">
+        <div class="logo-mark"><span>Lé</span><span>vi</span></div>
         <div class="logo-tagline">Comida<br/>Saudável</div>
+        <div class="logo-sep"></div>
+        <img src="logo_complexo_34.png" alt="Complexo 34" class="logo-c34" />
       </a>
 
-      <!-- Nav desktop -->
       <nav class="nav" id="nav">
         <a href="#inicio"   class="nav-link">Início</a>
-        <a href="#produtos" class="nav-link">Produtos</a>
+        <a href="#planos"   class="nav-link">Planos</a>
+        <a href="#cardapio" class="nav-link">Cardápio</a>
         <a href="#sobre"    class="nav-link">Sobre</a>
         <a href="#contato"  class="nav-link">Contato</a>
-        <a href="#contato"  class="nav-cta">Pedir agora</a>
       </nav>
 
-      <!-- Hamburguer -->
+      <button class="sacola-btn" id="sacolaBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Sacola
+        <span class="sacola-count" id="sacolaCount">0</span>
+      </button>
+
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
-
     </div>
-    <!-- Barra de progresso de scroll -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="scroll-bar" id="scrollBar"></div>
   </header>
 
-  <!-- =============================================
+  <!-- ==============================
        HERO
-  ============================================== -->
+  ============================== -->
   <section class="hero" id="inicio">
-
-    <div class="hero-bg-diagonal"></div>
-
+    <div class="hero-diagonal"></div>
     <div class="container hero-grid">
 
-      <!-- Coluna de texto -->
       <div class="hero-content">
-        <div class="hero-badge" data-aos>
-          <span class="badge-dot"></span>
-          Produto Natural · Feito na hora
-        </div>
-
-        <h1 class="hero-title" data-aos data-aos-delay="100">
-          Você é o que<br/>
-          <em>acredita ser.</em>
-        </h1>
-
-        <p class="hero-sub" data-aos data-aos-delay="200">
-          Comida de verdade, prática e saudável no seu dia a dia.
-          Marmitas fitness, saladas e muito mais — preparados com carinho e entregues na sua porta.
+        <div class="hero-badge"><span class="pulse-dot"></span>Produto Natural · Complexo 34</div>
+        <h1 class="hero-title">Você é o que<br/><em>acredita ser.</em></h1>
+        <p class="hero-sub">
+          Marmitas fitness de 300g, preparadas diariamente com ingredientes frescos.
+          Escolha seu plano e receba na porta.
         </p>
-
-        <div class="hero-actions" data-aos data-aos-delay="300">
-          <a href="#produtos" class="btn btn-primary">
-            Ver cardápio
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <div class="hero-actions">
+          <a href="#planos" class="btn btn-primary">
+            Ver planos
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#contato" class="btn btn-ghost">Falar no WhatsApp</a>
+          <button class="btn btn-ghost" id="heroSacolaBtn">Minha sacola 🛍️</button>
         </div>
 
-        <!-- Estatísticas -->
-        <div class="hero-stats" data-aos data-aos-delay="400">
-          <div class="hstat">
-            <strong><span class="count" data-target="500">0</span>+</strong>
-            <p>Clientes felizes</p>
-          </div>
-          <div class="hstat-sep"></div>
-          <div class="hstat">
-            <strong><span class="count" data-target="100">0</span>%</strong>
-            <p>Natural</p>
-          </div>
-          <div class="hstat-sep"></div>
-          <div class="hstat">
-            <strong><span class="count" data-target="7">0</span>x</strong>
-            <p>Entrega/semana</p>
-          </div>
+        <!-- Logo Complexo 34 no hero -->
+        <div class="hero-c34">
+          <span>Um produto</span>
+          <img src="logo_complexo_34.png" alt="Complexo 34" />
         </div>
       </div>
 
-      <!-- Coluna de imagem -->
-      <div class="hero-img-col" data-aos data-aos-delay="150">
-        <div class="hero-img-frame">
-          <img
-            src="WhatsApp_Image_2026-05-09_at_14_53_54.jpeg"
-            alt="Pessoa desfrutando comida saudável Lévi"
-            class="hero-photo"
-          />
-          <!-- Card flutuante -->
+      <div class="hero-img-col">
+        <div class="hero-frame">
+          <img src="WhatsApp_Image_2026-05-09_at_14_53_54.jpeg" alt="Marmita Fit Lévi" class="hero-photo" />
           <div class="float-card">
-            <span>🥗</span>
-            <div>
-              <strong>Salada Fit Go</strong>
-              <small>Pronta em minutos</small>
-            </div>
+            <span>🍱</span>
+            <div><strong>Marmita Fit</strong><small>300g · Feita na hora</small></div>
           </div>
-          <!-- Orbes decorativos -->
-          <div class="orb orb-1"></div>
-          <div class="orb orb-2"></div>
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
         </div>
       </div>
-
     </div>
-
-    <!-- Indicador de scroll -->
-    <div class="scroll-hint">
-      <div class="scroll-dot"></div>
-    </div>
+    <div class="scroll-hint"><div class="scroll-dot"></div></div>
   </section>
 
-  <!-- =============================================
-       FAIXA MARQUEE
-  ============================================== -->
+  <!-- ==============================
+       MARQUEE
+  ============================== -->
   <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span>🥗 Comida Saudável</span>
-      <span>🌿 Produto Natural</span>
-      <span>🍱 Marmita Fitness</span>
-      <span>💪 Feito com carinho</span>
-      <span>🥗 Comida Saudável</span>
-      <span>🌿 Produto Natural</span>
-      <span>🍱 Marmita Fitness</span>
-      <span>💪 Feito com carinho</span>
-      <span>🥗 Comida Saudável</span>
-      <span>🌿 Produto Natural</span>
-      <span>🍱 Marmita Fitness</span>
-      <span>💪 Feito com carinho</span>
+    <div class="marquee-inner">
+      <span>🍱 Marmita Fit 300g</span><span>🥦 Legumes Frescos</span>
+      <span>💪 Alta Proteína</span><span>🌿 Produto Natural</span>
+      <span>🍱 Marmita Fit 300g</span><span>🥦 Legumes Frescos</span>
+      <span>💪 Alta Proteína</span><span>🌿 Produto Natural</span>
+      <span>🍱 Marmita Fit 300g</span><span>🥦 Legumes Frescos</span>
+      <span>💪 Alta Proteína</span><span>🌿 Produto Natural</span>
     </div>
   </div>
 
-  <!-- =============================================
-       PRODUTOS
-  ============================================== -->
-  <section class="section" id="produtos">
+  <!-- ==============================
+       PLANOS (âncora)
+  ============================== -->
+  <section class="section" id="planos">
     <div class="container">
-
-      <div class="sec-head" data-aos>
-        <span class="sec-tag">Cardápio</span>
-        <h2 class="sec-title">Nossos produtos</h2>
-        <p class="sec-sub">Cada item pensado para nutrir, não apenas saciar.</p>
+      <div class="sec-head reveal">
+        <span class="sec-tag">Como funciona</span>
+        <h2 class="sec-title">Escolha seu plano</h2>
+        <p class="sec-sub">Quanto mais você planeja, mais economiza por marmita 💚</p>
       </div>
 
-      <!-- Filtros -->
-      <div class="filter-bar" data-aos>
-        <button class="fbtn active" data-filter="all">Todos</button>
-        <button class="fbtn" data-filter="marmita">Marmitas</button>
-        <button class="fbtn" data-filter="salada">Saladas</button>
-        <button class="fbtn" data-filter="detox">Detox</button>
+      <!-- Cards de plano -->
+      <div class="planos-cards reveal" id="planosCards">
+        <!-- Gerado pelo JS -->
       </div>
 
-      <div class="products-grid" id="productsGrid">
-
-        <div class="card" data-cat="marmita" data-aos>
-          <div class="card-img">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_54.jpeg" alt="Marmita Fitness" loading="lazy" />
-            <span class="cbadge">⭐ Mais vendida</span>
-          </div>
-          <div class="card-body">
-            <h3>Marmita Fitness</h3>
-            <p>Frango grelhado, arroz integral, legumes frescos e molho natural. Macro-balanceada.</p>
-            <div class="card-foot">
-              <span class="price">R$ 24,90</span>
-              <a href="#contato" class="cbtn">Pedir</a>
-            </div>
-          </div>
+      <!-- Card marmita personalizada -->
+      <div class="personalizada-card reveal">
+        <div class="pers-icon">👩‍⚕️</div>
+        <div class="pers-texto">
+          <h3>Marmita Personalizada</h3>
+          <p>Tem acompanhamento de nutricionista? Montamos seu cardápio sob medida, respeitando suas metas e restrições alimentares.</p>
         </div>
-
-        <div class="card" data-cat="salada" data-aos data-aos-delay="80">
-          <div class="card-img">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_54__1_.jpeg" alt="Salada Fit Go" loading="lazy" />
-            <span class="cbadge cbadge--orange">🌿 Natural</span>
-          </div>
-          <div class="card-body">
-            <h3>Salada Fit Go</h3>
-            <p>Mix de folhas frescas, grão-de-bico, tomate-cereja e azeite de limão-siciliano.</p>
-            <div class="card-foot">
-              <span class="price">R$ 19,90</span>
-              <a href="#contato" class="cbtn">Pedir</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-cat="detox" data-aos data-aos-delay="160">
-          <div class="card-img">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_54__2_.jpeg" alt="Caldo Detox" loading="lazy" />
-            <span class="cbadge cbadge--teal">💧 Detox</span>
-          </div>
-          <div class="card-body">
-            <h3>Caldo Detox Verde</h3>
-            <p>Couve, gengibre, limão e ervas frescas. Leve, refrescante e depurativo.</p>
-            <div class="card-foot">
-              <span class="price">R$ 14,90</span>
-              <a href="#contato" class="cbtn">Pedir</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-cat="marmita" data-aos data-aos-delay="240">
-          <div class="card-img">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_53.jpeg" alt="Marmita Plant-Based" loading="lazy" />
-            <span class="cbadge cbadge--orange">🌱 Vegano</span>
-          </div>
-          <div class="card-body">
-            <h3>Marmita Plant-Based</h3>
-            <p>Lentilha ao curry, batata-doce assada, brócolis e molho tahine. 100% vegetal.</p>
-            <div class="card-foot">
-              <span class="price">R$ 23,90</span>
-              <a href="#contato" class="cbtn">Pedir</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-cat="detox" data-aos data-aos-delay="320">
-          <div class="card-img">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_53__1_.jpeg" alt="Shot de Gengibre" loading="lazy" />
-            <span class="cbadge">⚡ Energia</span>
-          </div>
-          <div class="card-body">
-            <h3>Shot de Gengibre</h3>
-            <p>Concentrado de gengibre, cúrcuma, pimenta-do-reino e laranja. Antioxidante poderoso.</p>
-            <div class="card-foot">
-              <span class="price">R$ 8,90</span>
-              <a href="#contato" class="cbtn">Pedir</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-cat="salada" data-aos data-aos-delay="400">
-          <div class="card-img">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_56.jpeg" alt="Bowl Proteico" loading="lazy" />
-            <span class="cbadge">💪 Proteico</span>
-          </div>
-          <div class="card-body">
-            <h3>Bowl Proteico</h3>
-            <p>Atum, grão-de-bico, folhas verdes, tomate e molho especial da Lévi.</p>
-            <div class="card-foot">
-              <span class="price">R$ 22,90</span>
-              <a href="#contato" class="cbtn">Pedir</a>
-            </div>
-          </div>
-        </div>
-
+        <a
+          href="https://wa.me/5555996631402?text=Olá! Tenho acompanhamento nutricional e quero montar um cardápio de marmitas personalizadas 🥗"
+          target="_blank"
+          class="btn-personalizada"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Solicitar via WhatsApp
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- =============================================
-       GALERIA DE MARCA
-  ============================================== -->
-  <section class="gallery-section">
+  <!-- ==============================
+       CARDÁPIO
+  ============================== -->
+  <section class="section sec-cardapio" id="cardapio">
     <div class="container">
-      <div class="sec-head" data-aos>
+      <div class="sec-head reveal">
+        <span class="sec-tag">Cardápio</span>
+        <h2 class="sec-title">Marmitas Fit – 300g</h2>
+        <p class="sec-sub">Escolha o plano acima e adicione suas marmitas à sacola 🍱</p>
+      </div>
+
+      <!-- Seletor de plano compacto -->
+      <div class="plano-seletor reveal" id="planoSeletor">
+        <p class="plano-seletor-label">Plano selecionado:</p>
+        <div class="plano-tabs" id="planoTabs"></div>
+        <div class="plano-resumo" id="planoResumo"></div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       GALERIA
+  ============================== -->
+  <section class="gallery-sec">
+    <div class="container">
+      <div class="sec-head reveal">
         <span class="sec-tag">Identidade</span>
         <h2 class="sec-title">A marca Lévi</h2>
-        <p class="sec-sub">Presença que transmite saúde e energia em todo lugar.</p>
       </div>
     </div>
     <div class="gallery-strip">
-      <div class="gitem" data-aos><img src="WhatsApp_Image_2026-05-09_at_14_53_57.jpeg" alt="Camiseta Lévi" loading="lazy" /></div>
-      <div class="gitem" data-aos data-aos-delay="80"><img src="WhatsApp_Image_2026-05-09_at_14_53_56__1_.jpeg" alt="Freezer Lévi" loading="lazy" /></div>
-      <div class="gitem" data-aos data-aos-delay="160"><img src="WhatsApp_Image_2026-05-09_at_14_53_56__2_.jpeg" alt="Ecobag Lévi" loading="lazy" /></div>
-      <div class="gitem" data-aos data-aos-delay="240"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__1_.jpeg" alt="Embalagem Lévi" loading="lazy" /></div>
-      <div class="gitem" data-aos data-aos-delay="320"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__2_.jpeg" alt="Cartões Lévi" loading="lazy" /></div>
+      <div class="gitem reveal"><img src="WhatsApp_Image_2026-05-09_at_14_53_54.jpeg"      alt="Marmita Lévi" loading="lazy"/></div>
+      <div class="gitem reveal"><img src="WhatsApp_Image_2026-05-09_at_14_53_57.jpeg"      alt="Camiseta Lévi" loading="lazy"/></div>
+      <div class="gitem reveal"><img src="WhatsApp_Image_2026-05-09_at_14_53_56__1_.jpeg"  alt="Freezer Lévi" loading="lazy"/></div>
+      <div class="gitem reveal"><img src="WhatsApp_Image_2026-05-09_at_14_53_56__2_.jpeg"  alt="Ecobag Lévi" loading="lazy"/></div>
+      <div class="gitem reveal"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__1_.jpeg"  alt="Embalagem Lévi" loading="lazy"/></div>
+      <div class="gitem reveal"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__2_.jpeg"  alt="Cartões Lévi" loading="lazy"/></div>
     </div>
   </section>
 
-  <!-- =============================================
-       SOBRE NÓS
-  ============================================== -->
-  <section class="section section-sobre" id="sobre">
+  <!-- ==============================
+       SOBRE
+  ============================== -->
+  <section class="section sec-sobre" id="sobre">
     <div class="container sobre-grid">
-
-      <!-- Mosaico visual -->
-      <div class="sobre-mosaic" data-aos>
-        <div class="mosaic-main">
-          <img src="WhatsApp_Image_2026-05-09_at_14_53_55__3_.jpeg" alt="Sobre a Lévi" loading="lazy" />
-        </div>
+      <div class="sobre-mosaic reveal">
+        <div class="mosaic-main"><img src="WhatsApp_Image_2026-05-09_at_14_53_54.jpeg" alt="Sobre Lévi" loading="lazy"/></div>
         <div class="mosaic-side">
-          <div class="mosaic-sm">
-            <img src="WhatsApp_Image_2026-05-09_at_14_53_55__2_.jpeg" alt="Cartão Lévi" loading="lazy" />
-          </div>
-          <div class="mosaic-accent">
-            <p>"Você é o que<br/><strong>acredita ser.</strong>"</p>
-          </div>
+          <div class="mosaic-sm"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__2_.jpeg" alt="Cartão" loading="lazy"/></div>
+          <div class="mosaic-quote"><p>"Você é o que<br/><strong>acredita ser.</strong>"</p></div>
         </div>
         <div class="sobre-pill">✅ Produto Natural</div>
       </div>
-
-      <!-- Texto -->
-      <div class="sobre-text" data-aos data-aos-delay="150">
+      <div class="sobre-text reveal">
         <span class="sec-tag">Nossa história</span>
         <h2 class="sec-title">Por que a Lévi?</h2>
-        <p>
-          A <strong>Lévi</strong> nasceu da vontade de mostrar que comer saudável pode ser
-          <em>gostoso, acessível e prático</em>. Somos apaixonados por nutrição e
-          acreditamos que cada refeição é uma escolha de quem você quer ser.
-        </p>
-        <p>
-          Nossos produtos são preparados diariamente com ingredientes frescos,
-          sem ultraprocessados — desenvolvidos em parceria com nutricionistas
-          de Frederico Westphalen/RS.
-        </p>
-
+        <p>A <strong>Lévi</strong> é um produto do <strong>Complexo 34</strong>, nascida da vontade de mostrar que comer saudável pode ser <em>gostoso, acessível e prático</em>.</p>
+        <p>Marmitas de 300g preparadas diariamente com ingredientes frescos, sem ultraprocessados — em parceria com nutricionistas de Frederico Westphalen/RS.</p>
         <ul class="feat-list">
-          <li><span class="fdot fdot--green"></span>Ingredientes 100% naturais e frescos</li>
-          <li><span class="fdot fdot--orange"></span>Nutricionista responsável</li>
-          <li><span class="fdot fdot--teal"></span>Entrega semanal programada</li>
-          <li><span class="fdot fdot--green"></span>Embalagens sustentáveis</li>
+          <li><span class="fdot green"></span>Ingredientes 100% naturais</li>
+          <li><span class="fdot orange"></span>Nutricionista responsável</li>
+          <li><span class="fdot teal"></span>Entrega semanal programada</li>
+          <li><span class="fdot green"></span>Cardápio personalizável</li>
         </ul>
-
-        <div class="sobre-ctas">
-          <a href="#contato" class="btn btn-primary">Começar agora</a>
-          <a href="https://instagram.com/levi" target="_blank" class="btn btn-ig">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-            @levi
-          </a>
+        <!-- Logo Complexo 34 no sobre -->
+        <div class="sobre-c34">
+          <span>Uma marca</span>
+          <img src="logo_complexo_34.png" alt="Complexo 34" />
         </div>
+        <a href="#planos" class="btn btn-primary" style="margin-top:24px;">Ver planos</a>
       </div>
-
     </div>
   </section>
 
-  <!-- =============================================
+  <!-- ==============================
        CONTATO
-  ============================================== -->
-  <section class="section section-contato" id="contato">
+  ============================== -->
+  <section class="section sec-contato" id="contato">
     <div class="container">
-
-      <div class="sec-head" data-aos>
-        <span class="sec-tag sec-tag--light">Fale conosco</span>
-        <h2 class="sec-title sec-title--light">Pronto para começar?</h2>
-        <p class="sec-sub sec-sub--light">Monte seu plano personalizado com a gente.</p>
+      <div class="sec-head reveal">
+        <span class="sec-tag light-tag">Fale conosco</span>
+        <h2 class="sec-title light-title">Pronto para começar?</h2>
+        <p class="sec-sub light-sub">Monte seu plano personalizado com a gente.</p>
       </div>
-
-      <div class="contato-box" data-aos>
-        <a
-          href="https://wa.me/5555999999999?text=Olá! Quero saber mais sobre os produtos Lévi 🥗"
-          target="_blank"
-          class="wbtn"
-        >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
+      <div class="contato-box reveal">
+        <a href="https://wa.me/5555996631402?text=Olá! Quero saber mais sobre as Marmitas Fit Lévi 🍱" target="_blank" class="wbtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Chamar no WhatsApp
         </a>
-
         <div class="info-grid">
-          <div class="info-card">
-            <div class="info-ico">📍</div>
-            <strong>Localização</strong>
-            <p>Frederico Westphalen · RS</p>
-          </div>
-          <div class="info-card">
-            <div class="info-ico">⏰</div>
-            <strong>Atendimento</strong>
-            <p>Seg–Sáb, 8h às 18h</p>
-          </div>
-          <div class="info-card">
-            <div class="info-ico">🚚</div>
-            <strong>Entrega</strong>
-            <p>Toda semana, combinado</p>
-          </div>
-          <div class="info-card">
-            <div class="info-ico">📱</div>
-            <strong>Instagram</strong>
-            <p>@levi</p>
-          </div>
+          <div class="info-card"><div class="info-ico">📍</div><strong>Localização</strong><p>Frederico Westphalen · RS</p></div>
+          <div class="info-card"><div class="info-ico">⏰</div><strong>Atendimento</strong><p>Seg–Sáb, 8h às 18h</p></div>
+          <div class="info-card"><div class="info-ico">🚚</div><strong>Entrega</strong><p>Toda semana, combinado</p></div>
+          <div class="info-card"><div class="info-ico">📱</div><strong>Instagram</strong><p>@levi</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =============================================
+  <!-- ==============================
        RODAPÉ
-  ============================================== -->
+  ============================== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <a href="#inicio" class="footer-logo" aria-label="Lévi">
-        <div class="logo-mark logo-mark--light">
-          <span class="lm-top">Lé</span>
-          <span class="lm-bot">vi</span>
-        </div>
-        <div class="logo-tagline logo-tagline--light">Comida<br/>Saudável</div>
-      </a>
-      <p class="footer-copy">© 2025 Lévi · Comida Saudável · Frederico Westphalen – RS</p>
+      <div class="footer-logo">
+        <div class="logo-mark logo-mark-light"><span>Lé</span><span>vi</span></div>
+        <div class="logo-tagline logo-tagline-light">Comida<br/>Saudável</div>
+        <div class="logo-sep logo-sep-light"></div>
+        <img src="logo_complexo_34.png" alt="Complexo 34" class="logo-c34 logo-c34-footer" />
+      </div>
+      <p class="footer-copy">© 2025 Lévi · Um produto do Complexo 34 · Frederico Westphalen – RS</p>
       <nav class="footer-nav">
         <a href="#inicio">Início</a>
-        <a href="#produtos">Produtos</a>
+        <a href="#planos">Planos</a>
+        <a href="#cardapio">Cardápio</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
   </footer>
 
-  <!-- Botão voltar ao topo -->
-  <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
+  <button class="back-top" id="backTop">↑</button>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ==============================
+       SACOLA LATERAL
+  ============================== -->
+  <aside class="sacola" id="sacola">
+    <div class="sacola-head">
+      <h2>🛍️ Minha Sacola</h2>
+      <button class="sacola-x" id="sacolaX">✕</button>
+    </div>
+    <div class="sacola-lista" id="sacolaLista"></div>
+    <div class="sacola-vazia" id="sacolaVazia">
+      <span>🛒</span>
+      <p>Sua sacola está vazia</p>
+      <small>Adicione marmitas do cardápio</small>
+    </div>
+    <div class="sacola-rodape" id="sacolaRodape">
+      <div class="totais">
+        <div class="linha-total"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+        <div class="linha-total linha-total-grande"><strong>Total</strong><strong id="total">R$ 0,00</strong></div>
+      </div>
+      <div class="form-entrega">
+        <h3>📋 Dados para entrega</h3>
+        <div class="campo"><label for="fNome">Nome completo *</label><input type="text" id="fNome" placeholder="Seu nome completo" /></div>
+        <div class="campo"><label for="fEndereco">Endereço *</label><input type="text" id="fEndereco" placeholder="Rua, número" /></div>
+        <div class="campo"><label for="fBairro">Bairro *</label><input type="text" id="fBairro" placeholder="Seu bairro" /></div>
+        <div class="campo">
+          <label>Forma de pagamento *</label>
+          <div class="pag-opts">
+            <label class="pag-item"><input type="radio" name="pag" value="Pix" /><span>💠 Pix</span></label>
+            <label class="pag-item"><input type="radio" name="pag" value="Cartão" /><span>💳 Cartão</span></label>
+            <label class="pag-item"><input type="radio" name="pag" value="Dinheiro" /><span>💵 Dinheiro</span></label>
+          </div>
+        </div>
+        <div class="campo"><label for="fObs">Observações</label><textarea id="fObs" placeholder="Sem pimenta, entregar após 18h..." rows="3"></textarea></div>
+        <div class="form-erro" id="formErro"></div>
+        <button class="btn-finalizar" id="btnFinalizar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Finalizar pelo WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==============================
+       POP-UP SUGESTÃO DE PLANO
+  ============================== -->
+  <div class="popup-bg" id="popupBg">
+    <div class="popup" id="popup">
+      <div class="popup-icon">💡</div>
+      <h3 class="popup-titulo" id="popupTitulo"></h3>
+      <p class="popup-msg" id="popupMsg"></p>
+      <div class="popup-btns">
+        <button class="popup-sim" id="popupSim">Sim, trocar para o plano!</button>
+        <button class="popup-nao" id="popupNao">Não, manter avulso</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
