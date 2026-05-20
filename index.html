@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lé-Vi – Marmitas Fit · Complexo 34</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===================== BOAS-VINDAS POP-UP ===================== -->
+  <div class="bv-bg" id="bvBg">
+    <div class="bv-modal">
+      <button class="bv-x" id="bvX">✕</button>
+      <div class="bv-top">
+        <div class="bv-logos">
+          <img src="logo_levi.svg" alt="Lé-Vi" class="bv-levi-img"/>
+          <div class="bv-vsep"></div>
+          <img src="logo_complexo_34.svg" alt="Complexo 34" class="bv-c34"/>
+        </div>
+        <h2>Bem-vindo à Lé-Vi! 🍱</h2>
+        <p>Leve uma vida mais saudável. Nossos produtos são feitos com ingredientes 100% naturais, pela cozinha do Complexo 34.</p>
+      </div>
+      <div class="bv-badges">
+        <div class="bv-badge"><strong>120g</strong><span>Proteína</span></div>
+        <div class="bv-badge"><strong>100g</strong><span>Carboidrato</span></div>
+        <div class="bv-badge"><strong>80g</strong><span>Legumes</span></div>
+        <div class="bv-badge"><strong>5 min</strong><span>Preparo</span></div>
+      </div>
+      <div class="bv-planos-row">
+        <div class="bv-p"><span>🍱</span><b>Avulso</b><em>R$ 22,90/un</em></div>
+        <div class="bv-p destaque"><span class="bv-pb">+ Pedido</span><span>📅</span><b>Semanal</b><em>R$ 21,90/un</em><small>7 un</small></div>
+        <div class="bv-p"><span>🗓️</span><b>Quinzenal</b><em>R$ 20,90/un</em><small>15 un</small></div>
+        <div class="bv-p"><span class="bv-pb bv-pb-o">Melhor</span><span>💎</span><b>Mensal</b><em>R$ 19,90/un</em><small>30 un</small></div>
+      </div>
+      <button class="bv-cta" id="bvCta">Ver cardápio e fazer pedido 🛍️</button>
+    </div>
+  </div>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <div class="topbar">
+    🚚 Entrega em Frederico Westphalen &nbsp;·&nbsp; 🌿 100% Natural &nbsp;·&nbsp; ⏱️ Muita praticidade
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="header">
+    <div class="container hdr-inner">
+      <a href="#inicio" class="logo-lk">
+        <img src="logo_levi.svg" alt="Lé-Vi" class="logo-levi-img"/>
+        <div class="lsep"></div>
+        <img src="logo_complexo_34.svg" alt="Complexo 34" class="lc34"/>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#inicio"   class="nl">Início</a>
+        <a href="#nutri"    class="nl">Nutrição</a>
+        <a href="#planos"   class="nl">Planos</a>
+        <a href="#cardapio" class="nl">Cardápio</a>
+        <a href="#contato"  class="nl">Contato</a>
+      </nav>
+      <button class="sac-btn" id="sacolaBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Sacola <span class="sac-n" id="sacolaCount">0</span>
+      </button>
+      <button class="hbg" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="hprogress" id="scrollBar"></div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-img">
+      <img src="img_hero.svg" alt="Lé-Vi Marmitas Fit" class="hero-bg-photo"/>
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-panel">
+        <div class="hero-stars">★★★★★ <span>Produto Natural</span></div>
+        <h1 class="hero-h1">Lé-Vi</h1>
+        <p class="hero-h1-sub">Comida Saudável</p>
+        <p class="hero-sub">Alimentação saudável e prática para o seu dia a dia. Marmitas fit, refeições equilibradas e produtos naturais prontos em poucos minutos, feitos com ingredientes selecionados e entregues em Frederico Westphalen.</p>
+        <div class="hero-btns">
+          <a href="#cardapio" class="btn-hero-main">VER CARDÁPIO</a>
+          <button class="btn-hero-sec" id="heroSacBtn">Minha sacola 🛍️</button>
+        </div>
+        <!-- Badges nutricionais estilo selos -->
+        <div class="hero-selos">
+          <div class="selo">
+            <strong>120g</strong>
+            <span>proteína</span>
+          </div>
+          <div class="selo">
+            <strong>100%</strong>
+            <span>natural</span>
+          </div>
+          <div class="selo">
+            <strong>5 min</strong>
+            <span>prontas</span>
+          </div>
+          <div class="selo">
+            <strong>300g</strong>
+            <span>por marmita</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="hero-scroll"><div class="hero-scroll-dot"></div></div>
+  </section>
+
+  <!-- ===================== NUTRI BANNER ===================== -->
+  <section class="nutri-banner" id="nutri">
+    <div class="container nutri-inner">
+      <div class="nutri-title reveal">
+        <span class="sec-tag">Composição</span>
+        <h2>O que tem em cada marmita?</h2>
+        <p>Balanceada por nutricionistas para o seu dia a dia:</p>
+      </div>
+      <div class="nutri-cards">
+        <div class="nutri-card nc-verde reveal">
+          <div class="nc-icon">🍗</div>
+          <div class="nc-num">120g</div>
+          <div class="nc-label">Proteína</div>
+          <div class="nc-desc">Alto valor nutritivo para seus músculos.</div>
+        </div>
+        <div class="nutri-card nc-laranja reveal">
+          <div class="nc-icon">🍚</div>
+          <div class="nc-num">100g</div>
+          <div class="nc-label">Carboidrato</div>
+          <div class="nc-desc">Arroz, macarrão, polenta ou purê. Energia de qualidade para o seu dia.</div>
+        </div>
+        <div class="nutri-card nc-teal reveal">
+          <div class="nc-icon">🥦</div>
+          <div class="nc-num">80g</div>
+          <div class="nc-label">Legumes</div>
+          <div class="nc-desc">Mix de legumes frescos e variados. Fibras, vitaminas e minerais essenciais.</div>
+        </div>
+        <div class="nutri-card nc-escuro reveal">
+          <div class="nc-icon">⏱️</div>
+          <div class="nc-num">5 min</div>
+          <div class="nc-label">Pronta em</div>
+          <div class="nc-desc">Basta aquecer e está pronta. Praticidade sem abrir mão da nutrição (descongelada).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>🍱 Marmita Fit 300g</span><span>🥦 Legumes Frescos</span>
+      <span>💪 120g Proteína</span><span>🌿 100% Natural</span>
+      <span>⏱️ Pronta em 5 min</span><span>🚚 Frederico Westphalen</span>
+      <span>🍱 Marmita Fit 300g</span><span>🥦 Legumes Frescos</span>
+      <span>💪 120g Proteína</span><span>🌿 100% Natural</span>
+      <span>⏱️ Pronta em 5 min</span><span>🚚 Frederico Westphalen</span>
+    </div>
+  </div>
+
+  <!-- ===================== VITRINE CARROSSEL ===================== -->
+  <section class="vitrine-sec">
+    <div class="container">
+      <div class="vitrine-head reveal">
+        <span class="sec-tag">Conheça</span>
+        <h2 class="sec-title">Nossas Marmitas Fit</h2>
+        <p class="sec-sub">Arraste para explorar · 12 opções diferentes 🍱</p>
+      </div>
+    </div>
+    <div class="vitrine-wrapper">
+      <div class="vitrine-track" id="vitrineTrack">
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango Grelhado" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">01</div>
+            <div class="vitrine-card-nome">Frango Grelhado + Arroz</div>
+            <div class="vitrine-card-desc">120g proteína · arroz branco · legumes frescos</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango + Feijão" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">02</div>
+            <div class="vitrine-card-nome">Frango Grelhado + Feijão</div>
+            <div class="vitrine-card-desc">120g proteína · arroz + feijão · legumes frescos</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Carne Moída" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">03</div>
+            <div class="vitrine-card-nome">Carne Moída + Lentilha</div>
+            <div class="vitrine-card-desc">120g proteína · arroz + lentilha · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Escalopes" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">04</div>
+            <div class="vitrine-card-nome">Escalópes + Arroz</div>
+            <div class="vitrine-card-desc">120g proteína grelhada · arroz branco · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango ao Molho" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">05</div>
+            <div class="vitrine-card-nome">Frango ao Molho + Macarrão</div>
+            <div class="vitrine-card-desc">120g proteína · macarrão · legumes frescos</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Carne Moída Polenta" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">06</div>
+            <div class="vitrine-card-nome">Carne Moída + Polenta</div>
+            <div class="vitrine-card-desc">120g proteína · polenta cremosa · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango Desfiado Cabotiá" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">07</div>
+            <div class="vitrine-card-nome">Frango Desfiado + Purê Cabotiá</div>
+            <div class="vitrine-card-desc">120g proteína · purê de cabotiá · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Strogonoff Light" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">08</div>
+            <div class="vitrine-card-nome">Strogonoff Light + Arroz</div>
+            <div class="vitrine-card-desc">120g frango · arroz branco · legumes frescos</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Almôndega" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">09</div>
+            <div class="vitrine-card-nome">Almôndega + Macarrão</div>
+            <div class="vitrine-card-desc">120g proteína · macarrão ao molho · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango Desfiado Mandioca" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">10</div>
+            <div class="vitrine-card-nome">Frango Desfiado + Purê Mandioca</div>
+            <div class="vitrine-card-desc">120g proteína · purê de mandioca · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango Acebolado" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">11</div>
+            <div class="vitrine-card-nome">Frango Acebolado + Purê Batatas</div>
+            <div class="vitrine-card-desc">120g proteína · purê de batatas · legumes</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitrine-card">
+          <img src="banner_rotativo.jpeg" alt="Frango Xadrez" class="vitrine-card-img"/>
+          <div class="vitrine-card-body">
+            <div class="vitrine-card-num">12</div>
+            <div class="vitrine-card-nome">Frango Xadrez + Macarrão</div>
+            <div class="vitrine-card-desc">120g proteína · macarrão · legumes coloridos</div>
+            <div class="vitrine-card-foot">
+              <div class="vitrine-card-preco"><small>a partir de</small>R$ 19,90</div>
+              <button class="vitrine-add" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver opções</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Navegação -->
+    <div class="vitrine-nav">
+      <button class="vnav-btn" id="vitPrev">&#8592;</button>
+      <button class="vnav-btn vitrine-pause" id="vitPause">⏸</button>
+      <button class="vnav-btn" id="vitNext">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- ===================== PLANOS ===================== -->
+  <section class="section" id="planos">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Planos</span>
+        <h2 class="sec-title">Escolha como quer receber</h2>
+        <p class="sec-sub">Quanto mais você planeja, mais economiza 💚</p>
+      </div>
+      <div class="planos-grid" id="planosGrid"></div>
+
+      <!-- Marmita personalizada -->
+      <div class="pers-card reveal">
+        <div class="pers-icon">👩‍⚕️</div>
+        <div class="pers-txt">
+          <h3>Marmita Personalizada</h3>
+          <p>Tem acompanhamento nutricional? Criamos seu cardápio sob medida respeitando suas metas e restrições.</p>
+        </div>
+        <a href="https://wa.me/5555996631402?text=Olá! Tenho acompanhamento nutricional e quero marmitas personalizadas 🥗" target="_blank" class="btn-pers">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Solicitar via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CARDÁPIO ===================== -->
+  <section class="section sec-card" id="cardapio">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Cardápio</span>
+        <h2 class="sec-title">12 opções de Marmitas Fit</h2>
+        <p class="sec-sub">Selecione o plano e adicione suas marmitas 🍱</p>
+      </div>
+
+      <!-- Seletor de plano compacto -->
+      <div class="plano-sel reveal" id="planoSel">
+        <span class="plano-sel-label">Plano ativo:</span>
+        <div class="plano-tabs" id="planoTabs"></div>
+        <div class="plano-resumo" id="planoResumo"></div>
+      </div>
+
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section class="section sec-sobre" id="sobre">
+    <div class="container sobre-grid">
+      <div class="sobre-visual reveal">
+        <div class="sobre-img-main">
+          <img src="WhatsApp_Image_2026-05-09_at_14_53_54.jpeg" alt="Lé-Vi Marmita" loading="lazy"/>
+        </div>
+        <div class="sobre-img-side">
+          <img src="banner_rotativo.jpeg" alt="Camiseta Lé-Vi" loading="lazy"/>
+          <div class="sobre-quote">"Você é o que<br/><strong>acredita ser.</strong>"</div>
+        </div>
+        <div class="sobre-pill">✅ 100% Natural</div>
+      </div>
+      <div class="sobre-txt reveal">
+        <span class="sec-tag">Nossa história</span>
+        <h2 class="sec-title">Por que a Lé-Vi?</h2>
+        <p>A <strong>Lé-Vi</strong> é um produto do <strong>Complexo 34</strong>, criada para provar que comer saudável pode ser <em>gostoso, prático e acessível</em>.</p>
+        <p>Cada marmita é preparada diariamente com ingredientes frescos, sem ultraprocessados, desenvolvidas com nutricionistas de Frederico Westphalen/RS.</p>
+        <ul class="feat-list">
+          <li><span class="fd g"></span>Ingredientes 100% naturais</li>
+          <li><span class="fd o"></span>Nutricionista responsável</li>
+          <li><span class="fd t"></span>Entrega em Frederico Westphalen</li>
+          <li><span class="fd g"></span>Cardápio com 12 opções</li>
+        </ul>
+        <div class="sobre-c34-wrap">
+          <img src="logo_levi.svg" alt="Lé-Vi" class="sobre-levi-img"/>
+          <span>×</span>
+          <img src="logo_complexo_34.svg" alt="Complexo 34" class="sobre-c34-img"/>
+        </div>
+        <a href="#planos" class="btn-green" style="margin-top:22px;display:inline-flex">Ver planos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERIA ===================== -->
+  <section class="gal-sec">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Identidade</span>
+        <h2 class="sec-title">A marca Lé-Vi</h2>
+      </div>
+    </div>
+    <div class="gal-strip">
+      <div class="gi"><img src="banner_rotativo.jpeg"      alt="Marmita" loading="lazy"/></div>
+      <div class="gi"><img src="WhatsApp_Image_2026-05-09_at_14_53_57.jpeg"      alt="Camiseta" loading="lazy"/></div>
+      <div class="gi"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__(3).jpeg"  alt="Freezer" loading="lazy"/></div>
+      <div class="gi"><img src="WhatsApp_Image_2026-05-09_at_14_53_56.jpeg"  alt="Ecobag" loading="lazy"/></div>
+      <div class="gi"><img src="WhatsApp_Image_2026-05-09_at_14_53_56__(2).jpeg"  alt="Embalagem" loading="lazy"/></div>
+      <div class="gi"><img src="WhatsApp_Image_2026-05-09_at_14_53_55__2_.jpeg"  alt="Cartão" loading="lazy"/></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTATO ===================== -->
+  <section class="section sec-contato" id="contato">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag lt">Fale conosco</span>
+        <h2 class="sec-title lt">Pronto para pedir?</h2>
+        <p class="sec-sub lt">Entregamos em Frederico Westphalen e região.</p>
+      </div>
+      <div class="contato-box reveal">
+        <a href="https://wa.me/5555996631402?text=Olá! Quero saber mais sobre as Marmitas Fit Lé-Vi 🍱" target="_blank" class="wbtn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <div class="info-row">
+          <div class="ic"><div class="ii">📍</div><strong>Localização</strong><p>Frederico Westphalen · RS</p></div>
+          <div class="ic"><div class="ii">⏰</div><strong>Atendimento</strong><p>Seg–Sáb, 8h às 18h</p></div>
+          <div class="ic"><div class="ii">🚚</div><strong>Entrega</strong><p>Toda semana</p></div>
+          <div class="ic"><div class="ii">📱</div><strong>Instagram</strong><p>@levi</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer-in">
+      <div class="footer-logo">
+        <img src="logo_levi.svg" alt="Lé-Vi" class="logo-levi-img logo-levi-ft"/>
+        <div class="lsep lsep-ft"></div>
+        <img src="logo_complexo_34.svg" alt="Complexo 34" class="lc34 lc34-ft"/>
+      </div>
+      <p class="footer-copy">© 2026 Lé-Vi · Um produto do Complexo 34 · Frederico Westphalen – RS</p>
+      <p class="footer-copy">Desenvolvido por Maicon Wrasse</p>
+      <nav class="footer-nav">
+        <a href="#inicio">Início</a><a href="#planos">Planos</a>
+        <a href="#cardapio">Cardápio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="bktop" id="backTop">↑</button>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ===================== SACOLA ===================== -->
+  <aside class="sacola" id="sacola">
+    <div class="sac-head">
+      <h2>🛍️ Minha Sacola</h2>
+      <button class="sac-x" id="sacolaX">✕</button>
+    </div>
+    <div class="sac-lista" id="sacolaLista"></div>
+    <div class="sac-vazia" id="sacolaVazia">
+      <span>🛒</span><p>Sacola vazia</p><small>Adicione marmitas do cardápio</small>
+    </div>
+    <div class="sac-rodape" id="sacolaRodape">
+      <div class="totais">
+        <div class="lt-row"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+        <div class="lt-row lt-big"><strong>Total</strong><strong id="total">R$ 0,00</strong></div>
+      </div>
+      <div class="form-ent">
+        <h3>📋 Dados para entrega</h3>
+        <div class="campo"><label>Nome completo *</label><input type="text" id="fNome" placeholder="Seu nome"/></div>
+        <div class="campo"><label>Endereço *</label><input type="text" id="fEnd" placeholder="Rua, número"/></div>
+        <div class="campo"><label>Bairro *</label><input type="text" id="fBairro" placeholder="Seu bairro"/></div>
+        <div class="campo">
+          <label>Pagamento *</label>
+          <div class="pag-opts">
+            <label class="pag-item"><input type="radio" name="pag" value="Pix"/><span>💠 Pix</span></label>
+            <label class="pag-item"><input type="radio" name="pag" value="Cartão"/><span>💳 Cartão</span></label>
+            <label class="pag-item"><input type="radio" name="pag" value="Dinheiro"/><span>💵 Dinheiro</span></label>
+          </div>
+        </div>
+        <div class="campo"><label>Observações</label><textarea id="fObs" placeholder="Sem pimenta, entregar após 18h..." rows="2"></textarea></div>
+        <div class="form-erro" id="formErro"></div>
+        <button class="btn-finalizar" id="btnFinalizar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Finalizar pelo WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- POP-UP SUGESTÃO DE PLANO -->
+  <div class="popup-bg" id="popupBg">
+    <div class="popup">
+      <div class="popup-icon">💡</div>
+      <h3 id="popupTit"></h3>
+      <p id="popupMsg"></p>
+      <button class="popup-sim" id="popupSim">Sim, quero economizar!</button>
+      <button class="popup-nao" id="popupNao">Não, manter avulso</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
