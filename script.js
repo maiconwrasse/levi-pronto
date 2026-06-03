@@ -711,6 +711,8 @@ function iniciarScroll() {
     if (track.scrollLeft < 0) track.scrollLeft = halfWidth - 1;
   });
 
+
+  
   // Touch
   track.addEventListener('touchstart', function(e) {
     isDragging = true;
