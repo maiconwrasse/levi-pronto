@@ -222,7 +222,7 @@ img{max-width:100%;display:block;object-fit:cover}
 .cat-tt{min-width:0}
 .cat-titulo{font-family:'Nunito',sans-serif;font-weight:900;font-size:1.25rem;color:var(--preto);line-height:1.1}
 .cat-sub{font-size:.8rem;color:var(--cinza);margin-top:2px}
-.pcard{background:var(--branco);border-radius:var(--r);border:1px solid #e8e8e8;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:row;height:100px;transition:transform var(--tr),box-shadow var(--tr)}
+.pcard{background:var(--branco);border-radius:var(--r);border:1px solid #e8e8e8;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:row;min-height:100px;transition:transform var(--tr),box-shadow var(--tr)}
 .pcard:hover{transform:translateY(-3px);box-shadow:var(--shlg)}
 .pcard-img{width:100px;flex-shrink:0;position:relative;overflow:hidden}
 .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
@@ -236,10 +236,10 @@ img{max-width:100%;display:block;object-fit:cover}
 .ptag.p{background:rgba(53,145,56,.1);color:var(--verde-dk)}
 .ptag.c{background:rgba(243,146,0,.12);color:var(--lar-dk)}
 .ptag.l{background:rgba(0,99,120,.1);color:var(--teal)}
-.pcard-foot{display:flex;align-items:center;justify-content:space-between}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pcard-preco{font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;color:var(--verde);line-height:1}
 .pcard-preco small{font-size:.58rem;color:var(--cinza);font-weight:400;display:block}
-.btn-add{background:var(--verde);color:var(--branco);border:none;border-radius:50px;padding:5px 13px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.7rem;cursor:pointer;transition:background var(--tr),transform var(--tr);white-space:nowrap}
+.btn-add{background:var(--verde);color:var(--branco);border:none;border-radius:50px;padding:5px 13px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.7rem;cursor:pointer;transition:background var(--tr),transform var(--tr);white-space:nowrap;flex-shrink:0}
 .btn-add:hover{background:var(--verde-dk);transform:scale(1.05)}
 
 /* ── SOBRE ── */
@@ -361,6 +361,16 @@ img{max-width:100%;display:block;object-fit:cover}
 .pag-item input{display:none}
 .pag-item span{display:block;padding:6px 11px;border-radius:50px;border:2px solid #e0e0e0;font-family:'Nunito',sans-serif;font-weight:700;font-size:.74rem;color:var(--cinza);transition:all var(--tr)}
 .pag-item input:checked+span{background:var(--verde);border-color:var(--verde);color:var(--branco)}
+/* Tipo de pedido (entrega/retirada) + select de bairro */
+.campo select{width:100%;padding:8px 11px;border:2px solid #e0e0e0;border-radius:9px;font-family:'Lato',sans-serif;font-size:.84rem;color:var(--preto);background:var(--branco);outline:none;cursor:pointer;transition:border-color var(--tr),box-shadow var(--tr);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23359138' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 11px center;padding-right:34px}
+.campo select:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(53,145,56,.12)}
+.tipo-opts{display:flex;gap:8px}
+.tipo-item{flex:1;padding:9px 0;border-radius:50px;border:2px solid #e0e0e0;background:var(--branco);font-family:'Nunito',sans-serif;font-weight:900;font-size:.8rem;color:var(--cinza);cursor:pointer;transition:all var(--tr)}
+.tipo-item:hover{border-color:#cfcfcf}
+.tipo-item.ativo{background:var(--verde);border-color:var(--verde);color:var(--branco)}
+.tipo-item[data-tipo="retirada"].ativo{background:var(--teal);border-color:var(--teal)}
+#taxaRow{color:var(--cinza)}
+#taxaRow.gratis #taxaEl{color:var(--verde);font-weight:700}
 .form-erro{background:#fff3f3;border:1px solid #ffcdd2;border-radius:9px;padding:7px 11px;font-size:.76rem;color:#c0392b;margin-bottom:8px;display:none}
 .form-erro.show{display:block}
 .btn-finalizar{width:100%;padding:12px;border-radius:50px;border:none;background:#25D366;color:var(--branco);font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background var(--tr),transform var(--tr);box-shadow:0 5px 18px rgba(37,211,102,.4)}

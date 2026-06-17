@@ -52,6 +52,26 @@ var planoAtivo = PLANOS[0];
 var popupSugerido   = null;
 var jaPopup = { semanal:false, quinzenal:false, mensal:false };
 
+// ── Entrega: tipo de pedido + bairros de Frederico Westphalen/RS ──
+var tipoPedido  = 'entrega';   // 'entrega' | 'retirada'
+var taxaEntrega = 0;           // R$ da entrega do bairro selecionado
+var BAIRROS = [
+  { nome:'Centro',                  taxa:10.00 },
+  { nome:'Aparecida',               taxa:10.00 },
+  { nome:'Barril',                  taxa:10.00 },
+  { nome:'Barrilense',              taxa:15.00 },
+  { nome:'Distrito Industrial',     taxa:10.00 },
+  { nome:'Fátima',                  taxa:10.00 },
+  { nome:'Ipiranga',                taxa:10.00 },
+  { nome:'Itapagé',                 taxa:10.00 },
+  { nome:'Jardim Primavera',        taxa:10.00 },
+  { nome:'Panosso',                 taxa:10.00 },
+  { nome:'Santo Antônio',           taxa:10.00 },
+  { nome:'Santo Inácio',            taxa:10.00 },
+  { nome:'São Cristóvão',           taxa:10.00 },
+  { nome:'São Francisco de Paula',  taxa:10.00 }
+];
+
 // ── DOM ──────────────────────────────────────
 var header      = document.getElementById('header');
 var scrollBarEl = document.getElementById('scrollBar');
@@ -71,6 +91,13 @@ var subtotalEl  = document.getElementById('subtotal');
 var totalEl     = document.getElementById('total');
 var btnFinal    = document.getElementById('btnFinalizar');
 var formErro    = document.getElementById('formErro');
+var fEndEl      = document.getElementById('fEnd');
+var fBairroSel  = document.getElementById('fBairro');
+var camposEnt   = document.getElementById('camposEntrega');
+var tipoOpts    = document.getElementById('tipoOpts');
+var taxaRow     = document.getElementById('taxaRow');
+var taxaLabel   = document.getElementById('taxaLabel');
+var taxaEl      = document.getElementById('taxaEl');
 var prodGrid    = document.getElementById('prodGrid');
 var planoTabs   = document.getElementById('planoTabs');
 var planoResumo = document.getElementById('planoResumo');
@@ -89,6 +116,8 @@ document.addEventListener('DOMContentLoaded', function () {
   renderPlanoTabs();
   renderCards();
   bindEventos();
+  renderBairros();
+  setTipo('entrega');
   iniciarScroll();
 });
 
@@ -134,6 +163,32 @@ function renderPlanoTabs() {
     var tot = (p.preco * p.unidades).toFixed(2).replace('.', ',');
     planoResumo.innerHTML = '<strong>' + p.nome + ':</strong> ' + p.unidades + ' un × R$ ' + p.preco.toFixed(2).replace('.', ',') + ' = <strong>R$ ' + tot + ' total</strong>';
   }
+}
+
+// ================================================================
+// ENTREGA / RETIRADA
+// ================================================================
+function renderBairros() {
+  if (!fBairroSel) return;
+  var html = '<option value="">Selecione o bairro…</option>';
+  BAIRROS.forEach(function (b, i) {
+    html += '<option value="' + i + '">' + b.nome + ' — R$ ' + b.taxa.toFixed(2).replace('.', ',') + '</option>';
+  });
+  fBairroSel.innerHTML = html;
+}
+
+function bairroSelecionado() {
+  if (!fBairroSel || fBairroSel.value === '') return null;
+  return BAIRROS[parseInt(fBairroSel.value, 10)] || null;
+}
+
+function setTipo(t) {
+  tipoPedido = t;
+  if (tipoOpts) tipoOpts.querySelectorAll('.tipo-item').forEach(function (b) {
+    b.classList.toggle('ativo', b.dataset.tipo === t);
+  });
+  if (camposEnt) camposEnt.style.display = (t === 'entrega') ? 'block' : 'none';
+  renderSacola();
 }
 
 function selecionarPlano(p) {
@@ -440,8 +495,21 @@ function renderSacola() {
   });
 
   var fmt = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ','); };
+  taxaEntrega = 0;
+  if (tipoPedido === 'retirada') {
+    taxaRow.classList.add('gratis');
+    taxaLabel.textContent = 'Retirada no Complexo 34';
+    taxaEl.textContent    = 'Grátis';
+  } else {
+    var bSel = bairroSelecionado();
+    taxaRow.classList.remove('gratis');
+    taxaLabel.textContent = 'Taxa de entrega';
+    if (bSel) { taxaEntrega = bSel.taxa; taxaEl.textContent = fmt(bSel.taxa); }
+    else      { taxaEl.textContent = 'selecione o bairro'; }
+  }
+
   subtotalEl.textContent = fmt(totalVal);
-  totalEl.textContent    = fmt(totalVal);
+  totalEl.textContent    = fmt(totalVal + taxaEntrega);
 }
 
 // ================================================================
@@ -478,14 +546,17 @@ popupBg.addEventListener('click', function (e) { if (e.target === popupBg) fecha
 // FINALIZAR PEDIDO
 // ================================================================
 function finalizarPedido() {
-  var nome   = document.getElementById('fNome').value.trim();
-  var end    = document.getElementById('fEnd').value.trim();
-  var bairro = document.getElementById('fBairro').value.trim();
-  var pag    = document.querySelector('input[name="pag"]:checked');
-  var obs    = document.getElementById('fObs').value.trim();
+  var nome    = document.getElementById('fNome').value.trim();
+  var pag     = document.querySelector('input[name="pag"]:checked');
+  var obs     = document.getElementById('fObs').value.trim();
+  var entrega = tipoPedido === 'entrega';
+  var end     = entrega ? document.getElementById('fEnd').value.trim() : '';
+  var bObj    = entrega ? bairroSelecionado() : null;
 
-  if (!nome || !end || !bairro || !pag) {
-    formErro.textContent = '⚠️ Preencha nome, endereço, bairro e pagamento.';
+  if (!nome || !pag || (entrega && (!end || !bObj))) {
+    formErro.textContent = entrega
+      ? '⚠️ Preencha nome, endereço, bairro e pagamento.'
+      : '⚠️ Preencha nome e forma de pagamento.';
     formErro.classList.add('show');
     formErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
@@ -511,14 +582,28 @@ function finalizarPedido() {
     totalVal += it.o.preco * it.qtd;
   });
 
+  var taxa       = entrega && bObj ? bObj.taxa : 0;
+  var totalFinal = totalVal + taxa;
+
+  var cabecalho = entrega
+    ? '🚚 *Tipo:* Entrega\n' +
+      '📍 *Endereço:* ' + end + '\n' +
+      '🏘️ *Bairro:* ' + bObj.nome + '\n'
+    : '🏬 *Tipo:* Retirada no Complexo 34\n';
+
+  var linhaTaxa = entrega
+    ? '🛵 *Taxa de entrega:* R$ ' + taxa.toFixed(2).replace('.', ',') + '\n'
+    : '';
+
   var msg =
     'Olá! Quero fazer um pedido na Lé-Vi 🍱\n\n' +
     '👤 *Nome:* ' + nome + '\n' +
-    '📍 *Endereço:* ' + end + '\n' +
-    '🏘️ *Bairro:* ' + bairro + '\n' +
+    cabecalho +
     '💳 *Pagamento:* ' + pag.value + '\n\n' +
     '🛍️ *Pedido:*\n' + lista + '\n' +
-    '💰 *Total: R$ ' + totalVal.toFixed(2).replace('.', ',') + '*' +
+    '🧾 *Subtotal:* R$ ' + totalVal.toFixed(2).replace('.', ',') + '\n' +
+    linhaTaxa +
+    '💰 *Total: R$ ' + totalFinal.toFixed(2).replace('.', ',') + '*' +
     (obs ? '\n\n📝 *Observações:* ' + obs : '');
 
   window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
@@ -557,6 +642,12 @@ function bindEventos() {
   sacolaX.addEventListener('click', fecharSacola);
   overlay.addEventListener('click', fecharSacola);
   btnFinal.addEventListener('click', finalizarPedido);
+
+  // Tipo de pedido (entrega/retirada) + bairro
+  if (tipoOpts) tipoOpts.querySelectorAll('.tipo-item').forEach(function (b) {
+    b.addEventListener('click', function () { setTipo(b.dataset.tipo); });
+  });
+  if (fBairroSel) fBairroSel.addEventListener('change', renderSacola);
 
   // Menu mobile
   hamburger.addEventListener('click', function () {
